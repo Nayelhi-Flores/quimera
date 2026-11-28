@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Moneda.png" id="coin"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 8.0
+
+[node name="Moneda" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+z_index = 3
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("coin")
+scale = Vector2(1.5, 1.5)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")

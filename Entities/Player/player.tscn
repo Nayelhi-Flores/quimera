@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1mvxywwddp8e" path="res://Mechanics/Components/HealthComponent.cs" id="1_3uyv8"]
 [ext_resource type="Script" uid="uid://b7ykwpn581tet" path="res://Entities/Player/PlayerController.cs" id="1_lu8i8"]
-[ext_resource type="Texture2D" uid="uid://dcj1lsyrr7qyo" path="res://Assets/Sprites/Quimera/quimera-Sheet.png" id="2_5c2io"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Quimera/Acciones.png" id="2_5c2io"]
 [ext_resource type="Script" uid="uid://djd54oirlltpy" path="res://Mechanics/Components/HurtboxComponent.cs" id="4_tekja"]
 [ext_resource type="Script" uid="uid://ck8kfobsxs3f0" path="res://Mechanics/Components/HitboxComponent.cs" id="5_5c2io"]
 
@@ -21,7 +21,7 @@ size = Vector2(32, 32)
 collision_layer = 2
 script = ExtResource("1_lu8i8")
 Speed = 200.0
-JumpVelocity = -200.0
+JumpVelocity = -420.0
 AttackHitbox = NodePath("AttackHitbox")
 AttackCollision = NodePath("AttackHitbox/CollisionShape2D")
 DisplaySprite = NodePath("Sprite2D")
@@ -29,7 +29,7 @@ Health = NodePath("HealthComponent")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=576809046]
 texture = ExtResource("2_5c2io")
-hframes = 7
+hframes = 38
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1246809817]
 position = Vector2(0, 16)

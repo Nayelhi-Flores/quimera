@@ -11,6 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://g34nyyl4ayhc" path="res://Scenes/fogata.tscn" id="10_3cypw"]
 [ext_resource type="Script" uid="uid://drmorxedyflk8" path="res://Mechanics/GameCamera.cs" id="11_71e6u"]
 
+[ext_resource type="Script" path="res://Scenes/europa.gd" id="game"]
+[ext_resource type="PackedScene" path="res://Scenes/europa_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://Scenes/moneda.tscn" id="coin"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Fantasma.png" id="ghost"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Monumento.png" id="shrine"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Background/Arboles7.png" id="bg7"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Background/Arboles8.png" id="bg8"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Background/Arboles9.png" id="bg9"]
+
 [sub_resource type="Gradient" id="Gradient_xg2of"]
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
@@ -73,6 +82,8 @@ sources/0 = SubResource("TileSetAtlasSource_e20k2")
 
 [node name="Europa" type="Node2D" unique_id=967353455]
 
+script = ExtResource("game")
+
 [node name="Fondo" type="Node2D" parent="." unique_id=1966507801]
 position = Vector2(2, 90)
 scale = Vector2(0.67, 0.67)
@@ -129,6 +140,30 @@ z_index = -10
 [node name="Sprite2D" type="Sprite2D" parent="Fondo/Capa6" unique_id=1624093849]
 texture = ExtResource("5_qvsah")
 
+[node name="Arboles7" type="Parallax2D" parent="Fondo"]
+z_index = -3
+scroll_scale = Vector2(0.48, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Fondo/Arboles7"]
+texture = ExtResource("bg7")
+scale = Vector2(0.5, 0.5)
+
+[node name="Arboles8" type="Parallax2D" parent="Fondo"]
+z_index = -2
+scroll_scale = Vector2(0.63, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Fondo/Arboles8"]
+texture = ExtResource("bg8")
+scale = Vector2(0.5, 0.5)
+
+[node name="Arboles9" type="Parallax2D" parent="Fondo"]
+z_index = -1
+scroll_scale = Vector2(0.78, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Fondo/Arboles9"]
+texture = ExtResource("bg9")
+scale = Vector2(0.5, 0.5)
+
 [node name="FogParallax" type="Parallax2D" parent="Fondo" unique_id=214415619]
 z_index = 2
 scroll_scale = Vector2(1.3, 1)
@@ -160,3 +195,28 @@ position = Vector2(251, 242)
 [node name="GameCamera" type="Camera2D" parent="." unique_id=804405829 node_paths=PackedStringArray("_target")]
 script = ExtResource("11_71e6u")
 _target = NodePath("../Player")
+
+[node name="Monedas" type="Node2D" parent="."]
+
+[node name="Moneda1" parent="Monedas" instance=ExtResource("coin")]
+position = Vector2(145, 233)
+
+[node name="Moneda2" parent="Monedas" instance=ExtResource("coin")]
+position = Vector2(251, 153)
+
+[node name="Moneda3" parent="Monedas" instance=ExtResource("coin")]
+position = Vector2(342, 231)
+
+[node name="Monumento" type="Sprite2D" parent="."]
+position = Vector2(396, 224)
+z_index = -1
+texture = ExtResource("shrine")
+hframes = 6
+
+[node name="Fantasma" type="Sprite2D" parent="."]
+position = Vector2(87, 207)
+scale = Vector2(2, 2)
+z_index = 4
+texture = ExtResource("ghost")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

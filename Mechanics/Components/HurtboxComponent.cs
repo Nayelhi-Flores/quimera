@@ -23,7 +23,8 @@ public partial class HurtboxComponent : Area2D
 	{
 		if (area is HitboxComponent hitbox)
 		{
-			GD.Print($"[HURTBOX] {GetParent().Name} recibió {hitbox.Damage} de daño desde {hitbox.Name}.");
+			if (GetParent() is PlayerController player && !player.CanTakeHit) return;
+            GD.Print($"[HURTBOX] {GetParent().Name} recibió {hitbox.Damage} de daño desde {hitbox.Name}.");
 			_healthComponent?.TakeDamage(hitbox.Damage);
 
 			// Shake solo cuando quien recibe el daño es el jugador

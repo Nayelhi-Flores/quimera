@@ -16,6 +16,10 @@ public partial class PlayerController : CharacterBody2D
 	[Export] public float AttackOffset { get; set; } = 48.0f;
 
 	private bool _isAttacking = false;
+    private float _animationTime;
+    private int _animationStart = -1;
+    private int _lastHealth;
+    public bool CanTakeHit => !_isInvulnerable && Health.CurrentHealth > 0;
 
 	[ExportGroup("Referencias")]
 	[Export] public Sprite2D DisplaySprite { get; private set; }
@@ -34,7 +38,8 @@ public partial class PlayerController : CharacterBody2D
 		if (Health != null)
 		{
 			// Suscribirse a las señales de vida para responder al daño
-			Health.HealthChanged += OnHealthChanged;
+			_lastHealth = Health.CurrentHealth;
+            Health.HealthChanged += OnHealthChanged;
 			Health.Died += OnDied;
 
 			if (EventBus.Instance != null)
@@ -59,7 +64,8 @@ public partial class PlayerController : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 velocity = Velocity;
+		if (Health.CurrentHealth == 0) return;
+        Vector2 velocity = Velocity;
 
 		// Manejar tiempo de invulnerabilidad y parpadeo
 		if (_isInvulnerable)
@@ -106,11 +112,28 @@ public partial class PlayerController : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+        if (!IsOnFloor())
+        {
+            // Select the jump pose from vertical speed so landing cannot restart the ascent.
+            DisplaySprite.Frame = 24 + Mathf.Clamp(Mathf.RoundToInt((Velocity.Y - JumpVelocity) / (-2 * JumpVelocity) * 7), 0, 7);
+            _animationStart = -1;
+        }
+        else
+        {
+            int first = _isAttacking ? 16 : direction != 0 ? 8 : 0;
+            if (first != _animationStart)
+            {
+                _animationStart = first;
+                _animationTime = 0;
+            }
+            _animationTime += (float)delta;
+            DisplaySprite.Frame = first + ((int)(_animationTime * (_isAttacking ? 28 : 10)) % 7);
+        }
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (@event.IsActionPressed("attack") && !_isAttacking)
+		if (Health.CurrentHealth > 0 && @event.IsActionPressed("attack") && !_isAttacking)
 		{
 			Attack();
 		}
@@ -148,7 +171,10 @@ public partial class PlayerController : CharacterBody2D
 
 	private void OnHealthChanged(int currentHealth, int maxHealth)
 	{
-		if (_isInvulnerable) return;
+		bool tookDamage = currentHealth < _lastHealth;
+        _lastHealth = currentHealth;
+        EventBus.Instance?.EmitSignal(EventBus.SignalName.PlayerHealthChanged, currentHealth, maxHealth);
+        if (!tookDamage || currentHealth == 0) return;
 
 		GD.Print($"[DEBUG PLAYER] Vida restante: {currentHealth} / {maxHealth}");
 
@@ -164,6 +190,7 @@ public partial class PlayerController : CharacterBody2D
 
 	private void OnDied()
 	{
-		GD.Print("[DEBUG PLAYER] El jugador ha muerto.");
+		AttackCollision.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+        EventBus.Instance?.EmitSignal(EventBus.SignalName.PlayerDied);
 	}
 }
