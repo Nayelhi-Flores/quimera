@@ -1,0 +1,260 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/europa_hud.gd" id="hud"]
+
+[ext_resource type="Script" path="res://Scenes/health_bar.gd" id="bar"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Moneda.png" id="coin"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/VidaQuimera.png" id="VidaQuimera"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/VidaJefe.png" id="VidaJefe"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/A.png" id="A"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/D.png" id="D"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/E.png" id="E"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/W.png" id="W"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/S.png" id="S"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Espacio.png" id="Espacio"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Reiniciar.png" id="Reiniciar"]
+
+[sub_resource type="AtlasTexture" id="keyA"]
+atlas = ExtResource("A")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyD"]
+atlas = ExtResource("D")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyE"]
+atlas = ExtResource("E")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyW"]
+atlas = ExtResource("W")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyS"]
+atlas = ExtResource("S")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyEspacio"]
+atlas = ExtResource("Espacio")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyReiniciar"]
+atlas = ExtResource("Reiniciar")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyPressed"]
+atlas = ExtResource("Reiniciar")
+region = Rect2(32, 0, 32, 32)
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("hud")
+
+[node name="Top" type="HBoxContainer" parent="."]
+offset_left = 10.0
+offset_top = 5.0
+anchor_right = 1.0
+offset_right = -10.0
+theme_override_constants/separation = 12
+
+[node name="Quimera" type="HBoxContainer" parent="Top"]
+
+
+[node name="Name" type="Label" parent="Top/Quimera"]
+text = "Quimera"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Bar" type="Control" parent="Top/Quimera"]
+custom_minimum_size = Vector2(96,16)
+size_flags_vertical = 4
+script = ExtResource("bar")
+sheet = ExtResource("VidaQuimera")
+full_frame = 4
+
+[node name="Count" type="Label" parent="Top/Quimera"]
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Coins" type="HBoxContainer" parent="Top"]
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Coin" type="TextureRect" parent="Top/Coins"]
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(14,14)
+
+[node name="Count" type="Label" parent="Top/Coins"]
+text = "0/3"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Jefe" type="HBoxContainer" parent="Top"]
+
+
+[node name="Name" type="Label" parent="Top/Jefe"]
+text = "Jefe"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Bar" type="Control" parent="Top/Jefe"]
+custom_minimum_size = Vector2(96,16)
+size_flags_vertical = 4
+script = ExtResource("bar")
+sheet = ExtResource("VidaJefe")
+full_frame = 0
+
+[node name="Count" type="Label" parent="Top/Jefe"]
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Objective" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+offset_top = 30.0
+alignment = 1
+
+[node name="Key" type="TextureRect" parent="Objective" groups=["control_icons"]]
+texture = SubResource("keyE")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(20, 20)
+metadata/action = &"interact"
+
+[node name="Hint" type="Label" parent="Objective"]
+text = ""
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Controls" type="HBoxContainer" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -30.0
+offset_bottom = -5.0
+alignment = 1
+
+[node name="A" type="TextureRect" parent="Controls" groups=["control_icons"]]
+texture = SubResource("keyA")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(21, 21)
+metadata/action = &"move_left"
+
+[node name="D" type="TextureRect" parent="Controls" groups=["control_icons"]]
+texture = SubResource("keyD")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(21, 21)
+metadata/action = &"move_right"
+
+[node name="Move" type="Label" parent="Controls"]
+text = "Mover"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="W" type="TextureRect" parent="Controls" groups=["control_icons"]]
+texture = SubResource("keyW")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(21, 21)
+metadata/action = &"jump"
+
+[node name="Espacio" type="TextureRect" parent="Controls" groups=["control_icons"]]
+texture = SubResource("keyEspacio")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(21, 21)
+metadata/action = &"jump"
+
+[node name="Jump" type="Label" parent="Controls"]
+text = "Saltar"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="E" type="TextureRect" parent="Controls" groups=["control_icons"]]
+texture = SubResource("keyE")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(21, 21)
+metadata/action = &"interact"
+
+[node name="Use" type="Label" parent="Controls"]
+text = "Interactuar"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Attack" type="Label" parent="Controls"]
+text = "J / clic · Atacar"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="S" type="TextureRect" parent="Controls" groups=["control_icons"]]
+texture = SubResource("keyS")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(21, 21)
+metadata/action = &"toggle_help"
+
+[node name="Help" type="Label" parent="Controls"]
+text = "Ayuda"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Death" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.035,0.04,0.07,0.88)
+
+[node name="Center" type="CenterContainer" parent="Death"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Stack" type="VBoxContainer" parent="Death/Center"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Death/Center/Stack"]
+text = "La quimera ha caído"
+theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Restart" type="TextureButton" parent="Death/Center/Stack"]
+custom_minimum_size = Vector2(48,48)
+size_flags_horizontal = 4
+texture_normal = SubResource("keyReiniciar")
+texture_pressed = SubResource("keyPressed")
+ignore_texture_size = true
+stretch_mode = 0
+tooltip_text = "Reiniciar nivel"
+
+[node name="Hint" type="Label" parent="Death/Center/Stack"]
+text = "Reiniciar · Clic o R"
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
