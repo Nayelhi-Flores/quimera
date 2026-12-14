@@ -18,7 +18,6 @@ public partial class GameCamera : Camera2D
     {
         _rng.Randomize();
 
-        // Procesar la cámara en el mismo tick de física que el jugador
         ProcessCallback = Camera2DProcessCallback.Physics;
         PositionSmoothingEnabled = false;
 
@@ -27,12 +26,8 @@ public partial class GameCamera : Camera2D
             EventBus.Instance.CameraShakeRequested += OnCameraShakeRequested;
         }
 
-        if (_target != null)
-        {
-            GlobalPosition = _target.GlobalPosition;
-            _lockedY = _target.GlobalPosition.Y;
-            _isYLocked = true;
-        }
+        _lockedY = GlobalPosition.Y;
+        _isYLocked = true;
     }
 
     public override void _ExitTree()
