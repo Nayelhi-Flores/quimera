@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/carro.gd" id="script"]
+[ext_resource type="Script" path="res://Mechanics/Components/HitboxComponent.cs" id="hit"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Carro.png" id="caja"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/RuedaCarro.png" id="rueda"]
+
+[sub_resource type="CircleShape2D" id="Forma"]
+radius = 22.0
+
+[node name="Carro" type="Node2D"]
+z_index = 1
+script = ExtResource("script")
+
+[node name="Caja" type="Sprite2D" parent="."]
+position = Vector2(0, -52)
+texture = ExtResource("caja")
+
+[node name="RuedaTrasera" type="Sprite2D" parent="."]
+position = Vector2(-34, -21)
+texture = ExtResource("rueda")
+
+[node name="RuedaDelantera" type="Sprite2D" parent="."]
+position = Vector2(36, -21)
+texture = ExtResource("rueda")
+
+[node name="Dano" type="Area2D" parent="."]
+position = Vector2(36, -21)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hit")
+Damage = 20
+
+[node name="Forma" type="CollisionShape2D" parent="Dano"]
+shape = SubResource("Forma")

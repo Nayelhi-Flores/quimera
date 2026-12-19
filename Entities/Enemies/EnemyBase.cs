@@ -2,7 +2,12 @@ using Godot;
 
 public partial class EnemyBase : CharacterBody2D
 {
-	private enum State { Patrol, Chase, Attack, Hurt, Dead }
+	protected enum State { Patrol, Chase, Attack, Hurt, Dead, Scripted }
+
+	[Export] public string DisplayName { get; set; } = "Enemigo";
+
+	/// Lo consulta el HUD: las barras de vida solo se ven en combate.
+	public bool InCombat => _target != null && _state != State.Dead && _state != State.Scripted;
 
 	[ExportGroup("Movimiento")]
 	[Export] public float PatrolSpeed { get; set; } = 40.0f;
@@ -12,8 +17,6 @@ public partial class EnemyBase : CharacterBody2D
 	[ExportGroup("Combate")]
 	[Export] public float AttackRange { get; set; } = 40.0f;
 	[Export] public float AttackCooldown { get; set; } = 1.2f;
-	[Export] public int HitFrameStart { get; set; } = 9;   // frames del tajo en la animación "attack"
-	[Export] public int HitFrameEnd { get; set; } = 10;
 	[Export] public float KnockbackForce { get; set; } = 140.0f;
 
 	[ExportGroup("Referencias")]
@@ -27,14 +30,25 @@ public partial class EnemyBase : CharacterBody2D
 
 	private static readonly StringName AnimIdle = "idle";
 	private static readonly StringName AnimRun = "run";
-	private static readonly StringName AnimAttack = "attack";
+	// El ataque son tres animaciones seguidas. El golpe solo daña durante "attack":
+	// se pueden añadir fotogramas a cualquiera sin tocar el código (sin "loop").
+	protected static readonly StringName AnimAttackPrep = "attack_prep";
+	protected static readonly StringName AnimAttack = "attack";
+	protected static readonly StringName AnimAttackEnd = "attack_end";
 	private static readonly StringName AnimHurt = "hurt";
 	private static readonly StringName AnimDeath = "death";
 
-	private State _state = State.Patrol;
-	private PlayerController _target;
-	private int _facing = 1;
+	protected State _state = State.Patrol;
+	protected PlayerController _target;
+	protected int _facing = 1;
+	/// Los jefes no pierden a su presa al salir del área de detección.
+	protected virtual bool KeepsTarget => false;
+
+	/// Si es false, los golpes restan vida pero no interrumpen sus ataques.
+	protected virtual bool Flinches => true;
 	private int _appliedFacing = 0;
+	private float _frozenTimer = 0.0f;
+	private uint _thawedLayer;
 	private float _gravity;
 	private float _attackTimer = 0.0f;
 	private float _waitTimer = 0.0f;
@@ -59,12 +73,13 @@ public partial class EnemyBase : CharacterBody2D
         _lastHealth = Health.CurrentHealth;
 
         AttackCollision.Disabled = true;
+        AddToGroup("freezable");
+        AddToGroup("enemies");
 
         Health.HealthChanged += OnHealthChanged;
         Health.Died += OnDied;
         DetectionArea.BodyEntered += OnBodyEntered;
         DetectionArea.BodyExited += OnBodyExited;
-        DisplaySprite.FrameChanged += OnFrameChanged;
         DisplaySprite.AnimationFinished += OnAnimationFinished;
     }
 
@@ -82,14 +97,21 @@ public partial class EnemyBase : CharacterBody2D
 		}
 		if (DisplaySprite != null)
 		{
-			DisplaySprite.FrameChanged -= OnFrameChanged;
 			DisplaySprite.AnimationFinished -= OnAnimationFinished;
 		}
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_state == State.Scripted) return; // lo mueve la escena
+
 		float dt = (float)delta;
+		if (_frozenTimer > 0.0f)
+		{
+			_frozenTimer -= dt;
+			if (_frozenTimer <= 0.0f) Thaw();
+			return;
+		}
 		ApplyFacing();
 
 		Vector2 v = Velocity;
@@ -107,6 +129,33 @@ public partial class EnemyBase : CharacterBody2D
 
 		Velocity = v;
 		MoveAndSlide();
+	}
+
+	// ───────── Mirada de piedra ─────────
+
+	/// Petrificado: no se mueve ni daña, y su cuerpo sirve de plataforma.
+	public void Freeze(float seconds)
+	{
+		if (_state == State.Dead || _state == State.Scripted) return;
+		if (_frozenTimer <= 0.0f)
+		{
+			_thawedLayer = CollisionLayer;
+			CollisionLayer |= 1;
+			if (_state == State.Attack) _state = _target != null ? State.Chase : State.Patrol;
+		}
+		_frozenTimer = seconds;
+		Velocity = Vector2.Zero;
+		DisableAttack();
+		DisplaySprite.Pause();
+		DisplaySprite.SelfModulate = new Color(2.6f, 2.8f, 2.6f);
+	}
+
+	private void Thaw()
+	{
+		_frozenTimer = 0.0f;
+		CollisionLayer = _thawedLayer;
+		DisplaySprite.SelfModulate = Colors.White;
+		DisplaySprite.Play();
 	}
 
 	// ───────── Estados ─────────
@@ -175,27 +224,27 @@ public partial class EnemyBase : CharacterBody2D
 	private void StartAttack()
 	{
 		_state = State.Attack;
-		DisplaySprite.Play(AnimAttack);
+		DisplaySprite.Play(AnimAttackPrep);
 	}
 
 	// ───────── Señales ─────────
-
-	private void OnFrameChanged()
-	{
-		// El Hitbox solo está activo durante los frames del tajo
-		if (_state != State.Attack || DisplaySprite.Animation != AnimAttack) return;
-
-		bool active = DisplaySprite.Frame >= HitFrameStart && DisplaySprite.Frame <= HitFrameEnd;
-		AttackCollision.SetDeferred(CollisionShape2D.PropertyName.Disabled, !active);
-	}
 
 	private void OnAnimationFinished()
 	{
 		StringName anim = DisplaySprite.Animation;
 
-		if (anim == AnimAttack && _state == State.Attack)
+		if (anim == AnimAttackPrep && _state == State.Attack)
+		{
+			AttackCollision.SetDeferred(CollisionShape2D.PropertyName.Disabled, false);
+			DisplaySprite.Play(AnimAttack);
+		}
+		else if (anim == AnimAttack && _state == State.Attack)
 		{
 			DisableAttack();
+			DisplaySprite.Play(AnimAttackEnd);
+		}
+		else if (anim == AnimAttackEnd && _state == State.Attack)
+		{
 			_attackTimer = AttackCooldown;
 			_state = _target != null ? State.Chase : State.Patrol;
 		}
@@ -211,11 +260,14 @@ public partial class EnemyBase : CharacterBody2D
 
 	private void OnHealthChanged(int currentHealth, int maxHealth)
 	{
-		if (_state == State.Dead) return;
+		if (_state == State.Dead || _state == State.Scripted) return;
 
 		bool tookDamage = currentHealth < _lastHealth;
 		_lastHealth = currentHealth;
+		if (tookDamage) Sfx.Instance?.Play("golpe", 0.2f);
 		if (!tookDamage || currentHealth <= 0) return; // si muere, lo maneja OnDied
+
+		if (!Flinches || _frozenTimer > 0.0f) return;
 
 		DisableAttack();
 		_state = State.Hurt;
@@ -232,6 +284,7 @@ public partial class EnemyBase : CharacterBody2D
 
 	private void OnDied()
 	{
+		if (_frozenTimer > 0.0f) Thaw();
 		_state = State.Dead;
 		DisableAttack();
 
@@ -245,7 +298,7 @@ public partial class EnemyBase : CharacterBody2D
 
 	private void OnBodyEntered(Node2D body)
 	{
-		if (_state == State.Dead) return;
+		if (_state == State.Dead || _state == State.Scripted) return;
 		if (body is PlayerController player)
 		{
 			_target = player;
@@ -255,7 +308,7 @@ public partial class EnemyBase : CharacterBody2D
 
 	private void OnBodyExited(Node2D body)
 	{
-		if (body == _target)
+		if (body == _target && !KeepsTarget)
 		{
 			_target = null;
 			if (_state == State.Chase) _state = State.Patrol;
@@ -264,12 +317,12 @@ public partial class EnemyBase : CharacterBody2D
 
 	// ───────── Utilidades ─────────
 
-	private void DisableAttack()
+	protected void DisableAttack()
 	{
 		AttackCollision.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
 	}
 
-	private void PlayAnim(StringName anim)
+	protected void PlayAnim(StringName anim)
 	{
 		if (DisplaySprite.Animation != anim || !DisplaySprite.IsPlaying())
 			DisplaySprite.Play(anim);

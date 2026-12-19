@@ -4,7 +4,7 @@
 
 [ext_resource type="Script" path="res://Scenes/health_bar.gd" id="bar"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Moneda.png" id="coin"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Pieza.png" id="pieza"]
 
 [ext_resource type="Texture2D" path="res://Assets/Sprites/UI/VidaQuimera.png" id="VidaQuimera"]
 
@@ -16,13 +16,31 @@
 
 [ext_resource type="Texture2D" path="res://Assets/Sprites/UI/E.png" id="E"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/W.png" id="W"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/M.png" id="M"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/S.png" id="S"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Barra.png" id="Espacio"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Espacio.png" id="Espacio"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/R.png" id="R"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Reiniciar.png" id="Reiniciar"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Raton_derecho.png" id="Derecho"]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Raton_rueda.png" id="Rueda"]
+
+[ext_resource type="PackedScene" path="res://Scenes/ataques.tscn" id="ataques"]
+
+[ext_resource type="Script" path="res://Scenes/tutorial.gd" id="tutorial"]
+
+[sub_resource type="AtlasTexture" id="keyRPressed"]
+atlas = ExtResource("R")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyDerecho"]
+atlas = ExtResource("Derecho")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="keyRueda"]
+atlas = ExtResource("Rueda")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="keyA"]
 atlas = ExtResource("A")
@@ -32,29 +50,21 @@ region = Rect2(0, 0, 32, 32)
 atlas = ExtResource("D")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="keyM"]
+atlas = ExtResource("M")
+region = Rect2(0, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="keyE"]
 atlas = ExtResource("E")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="keyW"]
-atlas = ExtResource("W")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="keyS"]
-atlas = ExtResource("S")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="keyEspacio"]
 atlas = ExtResource("Espacio")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="keyReiniciar"]
-atlas = ExtResource("Reiniciar")
+[sub_resource type="AtlasTexture" id="keyR"]
+atlas = ExtResource("R")
 region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="keyPressed"]
-atlas = ExtResource("Reiniciar")
-region = Rect2(32, 0, 32, 32)
 
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
@@ -72,7 +82,6 @@ theme_override_constants/separation = 12
 
 [node name="Name" type="Label" parent="Top/Quimera"]
 text = "Quimera"
-theme_override_font_sizes/font_size = 12
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1
 
@@ -85,23 +94,21 @@ full_frame = 4
 
 [node name="Count" type="Label" parent="Top/Quimera"]
 text = ""
-theme_override_font_sizes/font_size = 12
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1
 
-[node name="Coins" type="HBoxContainer" parent="Top"]
+[node name="Piezas" type="HBoxContainer" parent="Top"]
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="Coin" type="TextureRect" parent="Top/Coins"]
-texture = ExtResource("coin")
+[node name="Pieza" type="TextureRect" parent="Top/Piezas"]
+texture = ExtResource("pieza")
 expand_mode = 1
 stretch_mode = 5
-custom_minimum_size = Vector2(14,14)
+custom_minimum_size = Vector2(20, 20)
 
-[node name="Count" type="Label" parent="Top/Coins"]
+[node name="Count" type="Label" parent="Top/Piezas"]
 text = "0/3"
-theme_override_font_sizes/font_size = 12
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1
 
@@ -110,7 +117,6 @@ horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="Top/Jefe"]
 text = "Jefe"
-theme_override_font_sizes/font_size = 12
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1
 
@@ -123,107 +129,183 @@ full_frame = 0
 
 [node name="Count" type="Label" parent="Top/Jefe"]
 text = ""
-theme_override_font_sizes/font_size = 12
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1
 
 [node name="Objective" type="HBoxContainer" parent="."]
 anchor_right = 1.0
-offset_top = 30.0
+offset_top = 24.0
+offset_bottom = 56.0
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Key" type="TextureRect" parent="Objective" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
 texture = SubResource("keyE")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(20, 20)
+stretch_mode = 3
 metadata/action = &"interact"
 
 [node name="Hint" type="Label" parent="Objective"]
+theme_override_constants/outline_size = 4
 text = ""
-theme_override_font_sizes/font_size = 12
-theme_override_constants/outline_size = 3
 horizontal_alignment = 1
 
-[node name="Controls" type="HBoxContainer" parent="."]
-anchor_top = 1.0
+[node name="Tutorial" type="Control" parent="."]
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -30.0
-offset_bottom = -5.0
+offset_top = 64.0
+offset_bottom = 128.0
+mouse_filter = 2
+script = ExtResource("tutorial")
+
+[node name="Mover" type="VBoxContainer" parent="Tutorial"]
+anchor_right = 1.0
+theme_override_constants/separation = 4
+metadata/acciones = [&"move_left", &"move_right"]
+
+[node name="Fila" type="HBoxContainer" parent="Tutorial/Mover"]
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="A" type="TextureRect" parent="Controls" groups=["control_icons"]]
+[node name="A" type="TextureRect" parent="Tutorial/Mover/Fila" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
 texture = SubResource("keyA")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(21, 21)
+stretch_mode = 3
 metadata/action = &"move_left"
 
-[node name="D" type="TextureRect" parent="Controls" groups=["control_icons"]]
+[node name="D" type="TextureRect" parent="Tutorial/Mover/Fila" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
 texture = SubResource("keyD")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(21, 21)
+stretch_mode = 3
 metadata/action = &"move_right"
 
-[node name="Move" type="Label" parent="Controls"]
-text = "Mover"
-theme_override_font_sizes/font_size = 12
-theme_override_constants/outline_size = 3
-horizontal_alignment = 1
+[node name="Texto" type="Label" parent="Tutorial/Mover/Fila"]
+text = "Moverse"
+theme_override_constants/outline_size = 4
 
-[node name="W" type="TextureRect" parent="Controls" groups=["control_icons"]]
-texture = SubResource("keyW")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(21, 21)
-metadata/action = &"jump"
+[node name="Saltar" type="VBoxContainer" parent="Tutorial"]
+anchor_right = 1.0
+theme_override_constants/separation = 4
+metadata/acciones = [&"jump"]
 
-[node name="Espacio" type="TextureRect" parent="Controls" groups=["control_icons"]]
+[node name="Fila" type="HBoxContainer" parent="Tutorial/Saltar"]
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Espacio" type="TextureRect" parent="Tutorial/Saltar/Fila" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
 texture = SubResource("keyEspacio")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(21, 21)
+stretch_mode = 3
 metadata/action = &"jump"
 
-[node name="Jump" type="Label" parent="Controls"]
+[node name="Texto" type="Label" parent="Tutorial/Saltar/Fila"]
 text = "Saltar"
-theme_override_font_sizes/font_size = 12
-theme_override_constants/outline_size = 3
+theme_override_constants/outline_size = 4
+
+[node name="Atacar" type="VBoxContainer" parent="Tutorial"]
+anchor_right = 1.0
+theme_override_constants/separation = 4
+metadata/acciones = [&"attack"]
+
+[node name="Fila" type="HBoxContainer" parent="Tutorial/Atacar"]
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Clic" type="TextureRect" parent="Tutorial/Atacar/Fila" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
+texture = SubResource("keyDerecho")
+stretch_mode = 3
+metadata/action = &"attack"
+
+[node name="Texto" type="Label" parent="Tutorial/Atacar/Fila"]
+text = "Atacar"
+theme_override_constants/outline_size = 4
+
+[node name="Mirada" type="VBoxContainer" parent="Tutorial"]
+anchor_right = 1.0
+theme_override_constants/separation = 4
+metadata/acciones = [&"attack"]
+
+[node name="Titulo" type="Label" parent="Tutorial/Mirada"]
+theme_type_variation = &"Subtitulo"
+text = "Mirada de piedra"
 horizontal_alignment = 1
 
-[node name="E" type="TextureRect" parent="Controls" groups=["control_icons"]]
-texture = SubResource("keyE")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(21, 21)
-metadata/action = &"interact"
+[node name="Fila" type="HBoxContainer" parent="Tutorial/Mirada"]
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="Use" type="Label" parent="Controls"]
-text = "Interactuar"
-theme_override_font_sizes/font_size = 12
-theme_override_constants/outline_size = 3
+[node name="Clic" type="TextureRect" parent="Tutorial/Mirada/Fila" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
+texture = SubResource("keyDerecho")
+stretch_mode = 3
+metadata/action = &"attack"
+
+[node name="Texto" type="Label" parent="Tutorial/Mirada/Fila"]
+text = "Petrificar"
+theme_override_constants/outline_size = 4
+
+[node name="Rueda" type="VBoxContainer" parent="Tutorial"]
+anchor_right = 1.0
+theme_override_constants/separation = 4
+metadata/acciones = [&"attack_next", &"attack_prev"]
+
+[node name="Fila" type="HBoxContainer" parent="Tutorial/Rueda"]
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Raton" type="TextureRect" parent="Tutorial/Rueda/Fila"]
+custom_minimum_size = Vector2(32, 32)
+texture = SubResource("keyRueda")
+stretch_mode = 3
+
+[node name="Texto" type="Label" parent="Tutorial/Rueda/Fila"]
+text = "Ver y equipar ataques"
+theme_override_constants/outline_size = 4
+
+[node name="Mapa" type="VBoxContainer" parent="Tutorial"]
+anchor_right = 1.0
+theme_override_constants/separation = 4
+metadata/acciones = [&"map"]
+
+[node name="Fila" type="HBoxContainer" parent="Tutorial/Mapa"]
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="M" type="TextureRect" parent="Tutorial/Mapa/Fila" groups=["control_icons"]]
+custom_minimum_size = Vector2(32, 32)
+texture = SubResource("keyM")
+stretch_mode = 3
+metadata/action = &"map"
+
+[node name="Texto" type="Label" parent="Tutorial/Mapa/Fila"]
+text = "Ver el mapa"
+theme_override_constants/outline_size = 4
+
+[node name="Ataques" parent="." instance=ExtResource("ataques")]
+
+[node name="Titulo" type="VBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -88.0
+offset_bottom = -8.0
+theme_override_constants/separation = 8
+
+[node name="Canto" type="Label" parent="Titulo"]
+theme_type_variation = &"Subtitulo"
+text = "Canto I"
 horizontal_alignment = 1
 
-[node name="Attack" type="Label" parent="Controls"]
-text = "J / clic · Atacar"
-theme_override_font_sizes/font_size = 12
-theme_override_constants/outline_size = 3
+[node name="Nombre" type="Label" parent="Titulo"]
+theme_type_variation = &"Titulo"
+text = "El valle y el Jinete"
 horizontal_alignment = 1
 
-[node name="S" type="TextureRect" parent="Controls" groups=["control_icons"]]
-texture = SubResource("keyS")
-expand_mode = 1
-stretch_mode = 5
-custom_minimum_size = Vector2(21, 21)
-metadata/action = &"toggle_help"
-
-[node name="Help" type="Label" parent="Controls"]
-text = "Ayuda"
-theme_override_font_sizes/font_size = 12
-theme_override_constants/outline_size = 3
-horizontal_alignment = 1
+[node name="Linea" type="ColorRect" parent="Titulo"]
+custom_minimum_size = Vector2(160, 2)
+size_flags_horizontal = 4
+color = Color(0.8, 0.65, 0.4, 1)
 
 [node name="Death" type="ColorRect" parent="."]
 visible = false
@@ -236,25 +318,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Stack" type="VBoxContainer" parent="Death/Center"]
-theme_override_constants/separation = 12
+theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Death/Center/Stack"]
 text = "La quimera ha caído"
-theme_override_font_sizes/font_size = 24
-theme_override_constants/outline_size = 3
+theme_type_variation = &"Titulo"
 horizontal_alignment = 1
 
 [node name="Restart" type="TextureButton" parent="Death/Center/Stack"]
-custom_minimum_size = Vector2(48,48)
+custom_minimum_size = Vector2(64, 64)
 size_flags_horizontal = 4
-texture_normal = SubResource("keyReiniciar")
-texture_pressed = SubResource("keyPressed")
+texture_normal = SubResource("keyR")
+texture_pressed = SubResource("keyRPressed")
 ignore_texture_size = true
 stretch_mode = 0
 tooltip_text = "Reiniciar nivel"
 
 [node name="Hint" type="Label" parent="Death/Center/Stack"]
-text = "Reiniciar · Clic o R"
-theme_override_font_sizes/font_size = 12
+text = "Volver a la última fogata"
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/dardo.gd" id="script"]
+[ext_resource type="Script" path="res://Mechanics/Components/HitboxComponent.cs" id="hit"]
+
+[sub_resource type="RectangleShape2D" id="Forma"]
+size = Vector2(36, 8)
+
+[node name="Dardo" type="Node2D"]
+z_index = 2
+script = ExtResource("script")
+
+[node name="Dano" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hit")
+
+[node name="Forma" type="CollisionShape2D" parent="Dano"]
+shape = SubResource("Forma")
+
+[node name="Plataforma" type="StaticBody2D" parent="."]
+
+[node name="Forma" type="CollisionShape2D" parent="Plataforma"]
+shape = SubResource("Forma")
+disabled = true
+one_way_collision = true
