@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k5yl3td5u310"
-path="res://.godot/imported/Moneda.png-fd7f342b0965b1f64961931d463c6873.ctex"
+uid="uid://nmnqoopif74i"
+path="res://.godot/imported/J.png-645819cdb749644b19414d599b68017f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Europa/Props/Moneda.png"
-dest_files=["res://.godot/imported/Moneda.png-fd7f342b0965b1f64961931d463c6873.ctex"]
+source_file="res://Assets/Sprites/UI/J.png"
+dest_files=["res://.godot/imported/J.png-645819cdb749644b19414d599b68017f.ctex"]
 
 [params]
 

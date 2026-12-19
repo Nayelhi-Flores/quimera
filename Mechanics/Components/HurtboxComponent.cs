@@ -23,7 +23,11 @@ public partial class HurtboxComponent : Area2D
 	{
 		if (area is HitboxComponent hitbox)
 		{
-			if (GetParent() is PlayerController player && !player.CanTakeHit) return;
+			if (GetParent() is PlayerController player)
+			{
+				if (!player.CanTakeHit) return;
+				player.SetHitSource(hitbox.GlobalPosition.X);
+			}
             GD.Print($"[HURTBOX] {GetParent().Name} recibió {hitbox.Damage} de daño desde {hitbox.Name}.");
 			_healthComponent?.TakeDamage(hitbox.Damage);
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://g34nyyl4ayhc"]
 
 [ext_resource type="Texture2D" uid="uid://ynwwgs6jnojk" path="res://Assets/Sprites/Europa/Props/fogata.png" id="1_61jfa"]
-[ext_resource type="Script" uid="uid://ck8kfobsxs3f0" path="res://Mechanics/Components/HitboxComponent.cs" id="1_pxkx0"]
+[ext_resource type="Script" path="res://Scenes/fogata.gd" id="1_pxkx0"]
 
 [sub_resource type="Gradient" id="Gradient_50lc7"]
 offsets = PackedFloat32Array(0.022099448, 0.3314917)
@@ -19,7 +19,7 @@ blend_mode = 1
 light_mode = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pxkx0"]
-size = Vector2(10, 9)
+size = Vector2(28, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s1c4x"]
 atlas = ExtResource("1_61jfa")
@@ -100,6 +100,9 @@ animations = [{
 }]
 
 [node name="Fogata" type="Area2D" unique_id=437652242]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 script = ExtResource("1_pxkx0")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2052240003]
@@ -111,7 +114,7 @@ material = SubResource("CanvasItemMaterial_ufeog")
 texture = SubResource("GradientTexture2D_vh1sl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=195395162]
-position = Vector2(0, 3.5)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_pxkx0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=706256506]

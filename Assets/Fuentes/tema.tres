@@ -1,0 +1,19 @@
+[gd_resource type="Theme" load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Fuentes/Jersey15-Regular.ttf" id="texto"]
+[ext_resource type="FontFile" path="res://Assets/Fuentes/QuimeraTitulos.ttf" id="titulos"]
+
+[resource]
+default_font = ExtResource("texto")
+default_font_size = 18
+Label/colors/font_outline_color = Color(0.06, 0.07, 0.12, 1)
+Subtitulo/base_type = &"Label"
+Subtitulo/colors/font_color = Color(1, 0.84, 0.4, 1)
+Subtitulo/constants/outline_size = 4
+Subtitulo/fonts/font = ExtResource("titulos")
+Subtitulo/font_sizes/font_size = 16
+Titulo/base_type = &"Label"
+Titulo/colors/font_color = Color(1, 0.96, 0.86, 1)
+Titulo/constants/outline_size = 6
+Titulo/fonts/font = ExtResource("titulos")
+Titulo/font_sizes/font_size = 32

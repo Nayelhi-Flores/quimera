@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/cepo.gd" id="script"]
+[ext_resource type="Script" path="res://Mechanics/Components/HitboxComponent.cs" id="hit"]
+
+[sub_resource type="RectangleShape2D" id="Dano"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="Sensor"]
+size = Vector2(20, 10)
+
+[node name="Cepo" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Dano" type="Area2D" parent="."]
+position = Vector2(0, -8)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hit")
+Damage = 10
+
+[node name="Forma" type="CollisionShape2D" parent="Dano"]
+shape = SubResource("Dano")
+
+[node name="Sensor" type="Area2D" parent="."]
+position = Vector2(0, -5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Sensor"]
+shape = SubResource("Sensor")

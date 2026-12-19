@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/chorro.gd" id="script"]
+[ext_resource type="Script" path="res://Mechanics/Components/HitboxComponent.cs" id="hit"]
+
+[sub_resource type="RectangleShape2D" id="Dano"]
+size = Vector2(244, 150)
+
+[sub_resource type="RectangleShape2D" id="Muro"]
+size = Vector2(16, 400)
+
+[sub_resource type="RectangleShape2D" id="Puente"]
+size = Vector2(224, 24)
+
+[sub_resource type="Gradient" id="Vapor"]
+colors = PackedColorArray(0.9, 0.95, 1, 0.4, 0.9, 0.95, 1, 0)
+
+[node name="Chorro" type="Node2D"]
+z_index = 1
+script = ExtResource("script")
+
+[node name="Vapor" type="CPUParticles2D" parent="."]
+position = Vector2(0, -100)
+amount = 40
+lifetime = 1.6
+emission_shape = 3
+emission_rect_extents = Vector2(110, 20)
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 15.0
+initial_velocity_max = 45.0
+scale_amount_min = 4.0
+scale_amount_max = 10.0
+color_ramp = SubResource("Vapor")
+
+[node name="Dano" type="Area2D" parent="."]
+position = Vector2(0, -75)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hit")
+Damage = 15
+
+[node name="Forma" type="CollisionShape2D" parent="Dano"]
+shape = SubResource("Dano")
+
+[node name="Muro" type="StaticBody2D" parent="."]
+position = Vector2(-104, -200)
+
+[node name="Forma" type="CollisionShape2D" parent="Muro"]
+shape = SubResource("Muro")
+
+[node name="Puente" type="StaticBody2D" parent="."]
+position = Vector2(0, 12)
+
+[node name="Forma" type="CollisionShape2D" parent="Puente"]
+shape = SubResource("Puente")
+disabled = true

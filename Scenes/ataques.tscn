@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/ataques.gd" id="script"]
+
+[node name="Ataques" type="VBoxContainer"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+script = ExtResource("script")
+
+[node name="Fila" type="HBoxContainer" parent="."]
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Nombre" type="Label" parent="."]
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1

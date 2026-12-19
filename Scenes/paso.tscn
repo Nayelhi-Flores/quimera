@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/paso.gd" id="script"]
+
+[sub_resource type="RectangleShape2D" id="Forma"]
+size = Vector2(40, 400)
+
+[node name="Paso" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("script")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("Forma")

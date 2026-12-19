@@ -1,0 +1,4101 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/tierra_veta_gruta.png" id="tierra_veta_gruta"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/tierra_fosil_gruta.png" id="tierra_fosil_gruta"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/tierra_grietas_gruta.png" id="tierra_grietas_gruta"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/tierra_piedras_gruta.png" id="tierra_piedras_gruta"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/tierra_raices_gruta.png" id="tierra_raices_gruta"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/mata_gruta.png" id="mata_gruta"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Animaciones/Flores.tres" id="Flores"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/hongos.png" id="hongos"]
+[ext_resource type="PackedScene" path="res://Scenes/pez.tscn" id="pez"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Decoracion/brillo.png" id="brillo"]
+
+[sub_resource type="Gradient" id="Brillo"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.97, 0.85, 0.75, 1, 0.95, 0.8, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Suma"]
+blend_mode = 1
+
+[node name="Decoracion" type="Node2D"]
+
+[node name="Tierra" type="Node2D" parent="."]
+
+[node name="Plantas" type="Node2D" parent="."]
+
+[node name="Peces" type="Node2D" parent="."]
+
+[node name="Reflejos" type="Node2D" parent="."]
+
+[node name="tierra_veta_gruta_1" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(13, 94)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_fosil_gruta_2" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(52, 94)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_grietas_gruta_3" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(51, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_4" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(114, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_5" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(109, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_6" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(112, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_7" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(156, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_8" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(158, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_9" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(194, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_10" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(247, 128)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_11" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(255, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_12" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(295, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_13" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(345, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_piedras_gruta_14" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(443, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_15" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(436, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_16" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(491, 94)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_17" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(485, 128)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_18" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(548, 94)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_19" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(588, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_20" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(594, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_21" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(629, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_22" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(630, 128)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_23" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(685, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_fosil_gruta_24" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(740, 94)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_grietas_gruta_25" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(832, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_26" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(826, 128)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_27" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(886, 128)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_28" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(884, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_29" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(931, 94)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_30" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(934, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_31" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(979, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_32" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(978, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_33" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(975, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_34" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1018, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_35" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1015, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_36" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1011, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_37" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1073, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_38" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1073, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_39" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1113, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_40" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1183, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_41" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1179, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_42" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1217, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_43" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1250, 94)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_44" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1250, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_45" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1252, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_46" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1255, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_47" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1320, 94)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_48" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1317, 128)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_49" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1357, 162)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_raices_gruta_50" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1363, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_51" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1408, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_52" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1462, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_53" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1465, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_54" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1467, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_55" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1467, -146)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_fosil_gruta_56" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1506, 94)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_piedras_gruta_57" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1549, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_58" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1551, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_59" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1548, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_60" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1595, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_61" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1649, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_62" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1888, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_63" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1887, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_64" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1935, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_65" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1936, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_66" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1972, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_67" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1980, 162)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_raices_gruta_68" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(1976, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_69" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2032, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_70" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2034, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_71" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5734, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_72" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5731, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_73" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5790, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_74" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5792, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_75" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5837, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_76" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5825, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_77" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5890, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_78" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5889, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_79" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5890, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_80" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5944, 94)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_81" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5946, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_82" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5947, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_83" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5948, -146)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_84" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6007, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_85" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6061, 94)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_grietas_gruta_86" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6061, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_87" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6067, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_88" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6111, 94)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_89" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6112, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_90" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6108, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_91" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6148, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_92" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6140, 128)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_93" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6140, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_94" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6198, 94)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_95" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6202, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_96" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6200, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_97" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6238, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_98" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6236, 162)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_99" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6238, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_100" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6297, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_101" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6301, 128)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_102" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6297, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_103" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6298, -146)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_104" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6350, 94)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_105" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6358, 128)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_106" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6358, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_107" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6398, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_108" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6398, -146)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_109" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6492, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_110" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6547, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_111" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6600, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_112" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6653, -146)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_113" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6693, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_114" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6746, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_115" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6804, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_116" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6847, 94)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_117" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6848, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_118" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6852, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_119" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6901, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_120" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6905, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_121" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6943, 94)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_122" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6941, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_123" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6990, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_124" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(6994, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_125" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8632, 94)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_126" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8633, 128)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_127" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8633, 162)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_128" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8634, -146)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_129" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8685, 128)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_130" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8680, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_131" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8686, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_132" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8732, 94)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_133" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8727, 162)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_134" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8782, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_135" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8787, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_136" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8826, 94)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_137" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8822, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_138" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8824, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_139" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8883, 94)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_140" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8881, 128)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_141" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8886, 162)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_piedras_gruta_142" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8883, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_143" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8925, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_144" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8921, -146)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_grietas_gruta_145" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8977, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_146" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9023, 94)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_147" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9021, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_148" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9123, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_149" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9128, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_150" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9173, 94)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_151" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9165, 162)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_152" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9169, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_153" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9228, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_154" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9272, -146)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_155" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9319, -146)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_156" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9357, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_157" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9441, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_158" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9539, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_159" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9528, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_160" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9533, -146)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_161" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9582, 94)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_162" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9581, 128)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_163" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9579, 162)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_164" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9618, 94)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_165" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9622, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_166" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9619, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_167" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9623, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_168" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9668, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_169" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9661, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_170" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9709, 94)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_piedras_gruta_171" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9716, 128)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_172" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9768, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_173" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9764, 162)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_174" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9806, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_175" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9814, 162)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_176" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9863, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_177" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9904, 94)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_178" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9910, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_179" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9945, 128)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_180" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9951, 162)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_181" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(9995, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_182" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10037, 94)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_183" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10042, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_184" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10042, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_185" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10086, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_186" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10090, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_187" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10086, 162)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_188" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10141, 126)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_189" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10192, 126)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_190" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10198, 160)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_191" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10193, 194)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_192" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10248, 126)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_193" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10247, 160)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_194" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10254, 194)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_195" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10301, 160)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_196" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10293, 194)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_197" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10337, 126)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_198" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10339, 160)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_199" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10398, 126)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_200" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10397, 194)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_201" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10452, 160)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_202" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10487, 126)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_203" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10483, 194)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_204" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10535, 126)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_205" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10540, 160)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_206" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10531, 194)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_fosil_gruta_207" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10578, 126)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_208" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10575, 194)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_209" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(10636, 194)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="mata_gruta_210" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(-30, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_211" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(48, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_212" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(85, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_213" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(133, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor2_214" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(133, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor2"
+autoplay = "flor2"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_215" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(166, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_216" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(256, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_217" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(310, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor5_218" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(310, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor5"
+autoplay = "flor5"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="flor5_219" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(324, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor5"
+autoplay = "flor5"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_220" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(368, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor2_221" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(368, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor2"
+autoplay = "flor2"
+speed_scale = 0.7
+
+
+[node name="flor2_222" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(382, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor2"
+autoplay = "flor2"
+speed_scale = 1.0
+
+
+[node name="mata_gruta_223" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(403, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor5_224" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(403, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor5"
+autoplay = "flor5"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="flor2_225" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(417, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor2"
+autoplay = "flor2"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor2_226" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(431, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor2"
+autoplay = "flor2"
+speed_scale = 0.85
+
+
+[node name="mata_gruta_227" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(516, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_228" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(602, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor2_229" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(657, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor2"
+autoplay = "flor2"
+speed_scale = 0.85
+
+
+[node name="flor5_230" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(671, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor5"
+autoplay = "flor5"
+speed_scale = 1.0
+
+
+[node name="mata_gruta_231" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(742, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_232" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(819, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_233" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(872, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_234" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(907, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_235" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(942, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="hongos_236" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(954, 60)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="mata_gruta_237" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1050, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_238" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1081, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_239" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1133, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+
+
+[node name="mata_gruta_240" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1186, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_241" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1233, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_242" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1245, 60)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_243" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1233, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_244" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1247, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_245" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1290, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="hongos_246" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1302, 60)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_247" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1290, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_248" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1304, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="hongos_249" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1337, 60)
+texture = ExtResource("hongos")
+
+[node name="mata_gruta_250" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1377, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_251" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1389, 60)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="mata_gruta_252" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1425, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_253" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1425, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="flor_gruta_254" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1480, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_255" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1494, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+
+
+[node name="flor_gruta_256" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1508, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+
+
+[node name="mata_gruta_257" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(1524, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_258" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(1963, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_259" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2062, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_260" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5764, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_261" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5814, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_262" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5814, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+
+
+[node name="flor_gruta_263" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5828, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_264" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5852, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_265" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5885, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_266" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5897, 60)
+texture = ExtResource("hongos")
+
+[node name="hongos_267" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6025, 60)
+texture = ExtResource("hongos")
+
+[node name="mata_gruta_268" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6086, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_269" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6086, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_270" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6146, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_271" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6196, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_272" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6210, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="mata_gruta_273" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6356, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_274" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6356, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+
+
+[node name="flor_gruta_275" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6370, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_276" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6384, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+
+
+[node name="mata_gruta_277" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6401, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_278" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6434, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_279" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6446, 60)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="flor_gruta_280" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6434, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_281" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6741, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="hongos_282" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6787, 60)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="flor_gruta_283" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6775, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_284" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6789, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_285" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6803, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+
+
+[node name="mata_gruta_286" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6816, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_287" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6905, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_288" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(6917, 60)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_289" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(6997, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_290" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8611, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_291" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8658, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_292" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8658, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_293" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8720, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_294" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8774, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_295" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8833, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_296" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8972, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_297" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9019, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_298" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9031, 60)
+texture = ExtResource("hongos")
+
+[node name="mata_gruta_299" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9166, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_300" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9166, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_301" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9502, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_302" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9610, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_303" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9655, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_304" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9655, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_305" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9669, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_306" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9683, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_307" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9765, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_308" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9765, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_309" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(9779, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+
+
+[node name="flor_gruta_310" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9793, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_311" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9903, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_312" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9949, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_313" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(9949, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_314" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(10050, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_315" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(10050, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_316" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(10087, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="Pez_317" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(-100, 84)
+scale = Vector2(1, 1)
+height = 44.0
+
+[node name="Pez_318" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(-165, 84)
+scale = Vector2(1, 1)
+height = 44.0
+
+[node name="Pez_319" parent="Peces" instance=ExtResource("pez")]
+z_index = -19
+position = Vector2(210, 60)
+scale = Vector2(1, 1)
+height = 30.0
+
+[node name="Pez_320" parent="Peces" instance=ExtResource("pez")]
+z_index = -19
+position = Vector2(480, 60)
+scale = Vector2(1, 1)
+height = 30.0
+
+[node name="Pez_321" parent="Peces" instance=ExtResource("pez")]
+z_index = -19
+position = Vector2(760, 60)
+scale = Vector2(1, 1)
+height = 30.0
+
+[node name="Pez_322" parent="Peces" instance=ExtResource("pez")]
+z_index = -19
+position = Vector2(9828, 60)
+scale = Vector2(1, 1)
+height = 30.0
+
+[node name="Pez_323" parent="Peces" instance=ExtResource("pez")]
+z_index = -19
+position = Vector2(10008, 60)
+scale = Vector2(1, 1)
+height = 30.0
+
+[node name="Pez_324" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(10198, 88)
+scale = Vector2(1, 1)
+height = 48.0
+
+[node name="Pez_325" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(10368, 88)
+scale = Vector2(1, 1)
+height = 48.0
+
+[node name="Pez_326" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(10548, 88)
+scale = Vector2(1, 1)
+height = 48.0
+
+[node name="Reflejos_327" type="CPUParticles2D" parent="Reflejos"]
+z_index = -19
+position = Vector2(262.5, 42)
+amount = 90
+texture = ExtResource("brillo")
+lifetime = 1.8
+preprocess = 1.8
+emission_shape = 3
+emission_rect_extents = Vector2(662.5, 18.0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color_ramp = SubResource("Brillo")
+
+[node name="Reflejos_328" type="CPUParticles2D" parent="Reflejos"]
+z_index = -19
+position = Vector2(10340.5, 49)
+amount = 80
+texture = ExtResource("brillo")
+lifetime = 1.8
+preprocess = 1.8
+emission_shape = 3
+emission_rect_extents = Vector2(607.5, 25.0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color_ramp = SubResource("Brillo")
+
+[node name="Reflejos_329" type="CPUParticles2D" parent="Reflejos"]
+z_index = 3
+position = Vector2(10533, 105)
+amount = 60
+texture = ExtResource("brillo")
+lifetime = 1.8
+preprocess = 1.8
+emission_shape = 3
+emission_rect_extents = Vector2(415.0, 25.0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color_ramp = SubResource("Brillo")
+
+[node name="Reflejos_330" type="CPUParticles2D" parent="Reflejos"]
+z_index = 3
+position = Vector2(-233, 98)
+amount = 24
+texture = ExtResource("brillo")
+lifetime = 1.8
+preprocess = 1.8
+emission_shape = 3
+emission_rect_extents = Vector2(167.0, 22.0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color_ramp = SubResource("Brillo")
+
+[node name="tierra_grietas_gruta_9001" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2105, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_9002" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2094, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9003" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2097, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9004" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2136, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_9005" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2135, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_9006" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2122, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9007" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2198, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9008" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2191, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_9009" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2241, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9010" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2304, 96)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9011" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2343, 96)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_9012" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2376, 62)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9013" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2380, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_9014" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2368, 130)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_9015" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2367, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_fosil_gruta_9016" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2479, 98)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_raices_gruta_9017" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2485, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9018" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2538, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9019" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2586, 62)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9020" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2588, 96)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_9021" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2586, 130)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_9022" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2577, -146)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_fosil_gruta_9023" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2620, 62)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_piedras_gruta_9024" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2660, 62)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_9025" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2673, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9026" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2723, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9027" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(2774, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9028" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3062, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_9029" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3093, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9030" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3145, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_grietas_gruta_9031" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3151, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="mata_gruta_9032" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2164, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_9033" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2195, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_9034" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(2299, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_9035" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(2363, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_9036" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2369, 28)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_9037" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(2345, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_9038" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2374, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_9039" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(2401, 30)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="hongos_9040" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2412, 28)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_9041" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(2404, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="hongos_9042" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2465, -4)
+texture = ExtResource("hongos")
+
+[node name="mata_gruta_9043" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2488, -2)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_9044" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2519, -4)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="mata_gruta_9045" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2544, -2)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_9046" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(2539, -5)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="flor_gruta_9047" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2610, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_9048" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2612, 27)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+
+
+[node name="flor_gruta_9049" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2634, 27)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+
+
+[node name="mata_gruta_9050" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(2654, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_9051" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3175, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="tierra_grietas_gruta_9052" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3212, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_piedras_gruta_9053" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3210, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9054" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3214, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9055" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3264, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_9056" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3263, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_9057" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3247, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9058" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3350, 130)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9059" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3432, 96)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9060" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3409, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_9061" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3447, 96)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_9062" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3493, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_9063" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3560, 94)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_9064" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3567, 128)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_9065" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3594, 162)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_raices_gruta_9066" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3608, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9067" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5702, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="mata_gruta_9068" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3328, 30)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_9069" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3370, 27)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+
+
+[node name="mata_gruta_9070" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3416, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_9071" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3472, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_9072" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3520, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="hongos_9073" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3538, 60)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_9074" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3535, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_9075" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3554, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="hongos_9076" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3580, 60)
+texture = ExtResource("hongos")
+
+[node name="mata_gruta_9077" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3609, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_9078" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3627, 60)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="mata_gruta_9079" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5710, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_9080" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5716, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="tierra_veta_gruta_9081" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7015, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_9082" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7008, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_9083" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7075, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_9084" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7063, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9085" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7117, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_9086" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7108, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9087" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7171, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_9088" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7171, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9089" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7166, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9090" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7220, -146)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_9091" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7283, 62)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_fosil_gruta_9092" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7346, 62)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tierra_grietas_gruta_9093" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7337, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_9094" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7346, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_9095" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7387, 62)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_veta_gruta_9096" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7389, 96)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_grietas_gruta_9097" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7392, 130)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9098" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7471, 94)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_9099" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7491, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_grietas_gruta_9100" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7485, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_raices_gruta_9101" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7527, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_9102" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7511, 162)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9103" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7515, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_9104" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7587, -146)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9105" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7668, -146)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9106" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7781, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_9107" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7821, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_raices_gruta_9108" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7883, -146)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_9109" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7924, -146)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_9110" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(7964, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9111" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8021, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_9112" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8086, 96)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_raices_gruta_9113" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8131, 62)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_grietas_gruta_9114" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8128, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_9115" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8125, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_9116" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8173, 62)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_9117" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8180, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tierra_veta_gruta_9118" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8265, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9119" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8284, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="mata_gruta_9120" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7050, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_9121" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7098, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_9122" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(7085, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+
+
+[node name="flor_gruta_9123" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7107, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_9124" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7134, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_9125" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(7166, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_9126" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7177, 60)
+texture = ExtResource("hongos")
+
+[node name="hongos_9127" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7309, 28)
+texture = ExtResource("hongos")
+
+[node name="mata_gruta_9128" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7361, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="flor_gruta_9129" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(7359, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_9130" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(7468, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_9131" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(7488, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+
+[node name="mata_gruta_9132" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8020, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_9133" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8047, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="flor_gruta_9134" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8088, 27)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.7
+
+
+[node name="mata_gruta_9135" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8092, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="mata_gruta_9136" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8186, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_9137" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8204, 28)
+texture = ExtResource("hongos")
+
+[node name="flor_gruta_9138" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8281, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="tierra_veta_gruta_9139" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8290, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_piedras_gruta_9140" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8291, -146)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_raices_gruta_9141" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8351, 128)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tierra_veta_gruta_9142" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8357, 162)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9143" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8387, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_9144" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8395, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9145" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8453, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_grietas_gruta_9146" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8446, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tierra_raices_gruta_9147" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8460, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9148" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8506, 94)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tierra_piedras_gruta_9149" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8497, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_piedras_gruta_9150" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8509, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tierra_veta_gruta_9151" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8499, -146)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tierra_veta_gruta_9152" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(8571, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="mata_gruta_9153" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8316, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_9154" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8365, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="flor_gruta_9155" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8372, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.2
+
+
+[node name="flor_gruta_9156" type="AnimatedSprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8384, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="mata_gruta_9157" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8404, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="mata_gruta_9158" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(8454, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="hongos_9159" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8457, 60)
+texture = ExtResource("hongos")
+
+[node name="hongos_9160" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(8586, 60)
+texture = ExtResource("hongos")
+
+
+[node name="Ribera_0" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9363, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_1" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7408, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_2" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8117, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_3" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2025, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_4" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8939, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_5" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1883, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_6" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1850, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_7" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(6054, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_8" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(588, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_9" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9466, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_10" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8291, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_11" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7062, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_12" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(594, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_13" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2677, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_14" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7345, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_15" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7096, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_16" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(62, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_17" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(456, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_18" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2161, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_19" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7678, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_20" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7543, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_21" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2342, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_22" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5814, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_23" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5828, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_24" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9328, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_25" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2513, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_26" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9677, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_27" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(103, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_28" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5767, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_29" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8724, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_30" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2160, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_31" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1678, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_32" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(571, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_33" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1121, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_34" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9812, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_35" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1046, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_36" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9273, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_37" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7769, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_38" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1855, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_39" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9362, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_40" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3188, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_41" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1263, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_42" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9790, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_43" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7591, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_44" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3281, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_45" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7965, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_46" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3369, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_47" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3041, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_48" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(950, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_49" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(-26, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_50" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8158, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_51" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8881, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_52" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(943, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_53" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7849, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_54" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9393, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_55" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2034, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_56" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(492, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_57" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3156, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_58" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2914, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_59" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8198, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_60" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9006, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_61" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2258, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_62" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(382, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_63" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7209, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_64" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2002, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_65" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3533, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_66" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1515, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_67" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8439, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_68" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9251, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_69" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8659, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_70" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9490, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_71" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7902, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_72" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(365, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_73" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5701, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_74" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7287, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_75" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5985, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_76" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(9478, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_77" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1358, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_78" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3358, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_79" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2268, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_80" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2055, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_81" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3287, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_82" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(2424, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_83" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(6573, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_84" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(940, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_85" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(7277, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_86" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(575, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_87" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(6108, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_88" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(6516, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_89" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5718, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_90" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(8227, 148)
+texture = ExtResource("hongos")
+
+[node name="Ribera_91" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3461, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_92" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(6495, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_93" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1959, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="Ribera_94" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(1391, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="PezGruta_0" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(1202, 138)
+height = 34.0
+
+[node name="PezGruta_1" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(1703, 138)
+height = 34.0
+
+[node name="PezGruta_2" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(2381, 138)
+height = 34.0
+
+[node name="PezGruta_3" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(2981, 138)
+height = 34.0
+
+[node name="PezGruta_4" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(3634, 138)
+height = 34.0
+
+[node name="PezGruta_5" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(6274, 138)
+height = 34.0
+
+[node name="PezGruta_6" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(6973, 138)
+height = 34.0
+
+[node name="PezGruta_7" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(7499, 138)
+height = 34.0
+
+[node name="PezGruta_8" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(8073, 138)
+height = 34.0
+
+[node name="PezGruta_9" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(8793, 138)
+height = 34.0
+
+[node name="PezGruta_10" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(9406, 138)
+height = 34.0
+
+[node name="PezGruta_11" parent="Peces" instance=ExtResource("pez")]
+z_index = 3
+position = Vector2(10033, 138)
+height = 34.0
+
+[node name="tramo_1" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3683, 94)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_2" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3724, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_3" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3722, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_4" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3726, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_5" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3758, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_6" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3762, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_7" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3765, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="tramo_8" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3800, 94)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_9" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3802, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_10" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3803, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_11" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3804, -146)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_12" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3894, 130)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_13" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(3872, 30)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="tramo_14" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3902, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_15" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3922, 62)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tramo_16" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3913, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_17" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3922, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_18" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3935, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="tramo_19" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(3921, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_20" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(3953, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_21" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(3960, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_22" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4055, -4)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="tramo_23" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(4049, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_24" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4079, 98)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tramo_25" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4085, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_26" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4065, -4)
+texture = ExtResource("hongos")
+
+[node name="tramo_27" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4088, -2)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_28" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4111, 98)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tramo_29" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4117, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_30" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4097, -4)
+texture = ExtResource("hongos")
+
+[node name="tramo_31" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4120, -2)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_32" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4231, 60)
+texture = ExtResource("hongos")
+
+[node name="tramo_33" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4278, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_34" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4291, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_35" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4296, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_36" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4320, 128)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_37" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4348, 128)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_38" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4348, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_39" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4380, 94)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tramo_40" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4375, 162)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tramo_41" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(4368, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="tramo_42" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(4372, 148)
+texture = ExtResource("hongos")
+
+[node name="tramo_43" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4415, 94)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_44" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4413, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_45" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(4411, 62)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_46" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(4398, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_47" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4419, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_48" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4761, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_49" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4750, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_50" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4753, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_51" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4782, 94)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_52" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4786, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_53" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(4789, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="tramo_54" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4800, 128)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_55" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4804, 162)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_56" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4834, 128)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_57" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4833, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_58" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4834, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_59" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(4841, 60)
+texture = ExtResource("hongos")
+
+[node name="tramo_60" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4877, 128)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_61" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4872, 162)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_62" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4878, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_63" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4921, 162)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_64" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(4992, 96)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_65" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5032, 96)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_66" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5047, 96)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_67" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5069, 62)
+texture = ExtResource("tierra_piedras_gruta")
+
+[node name="tramo_68" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5076, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_69" type="Sprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5082, 30)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_70" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5175, -4)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="tramo_71" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5169, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_72" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5199, 98)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tramo_73" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5205, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_74" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5185, -4)
+texture = ExtResource("hongos")
+
+[node name="tramo_75" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5208, -2)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_76" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5239, -4)
+texture = ExtResource("hongos")
+flip_h = true
+
+[node name="tramo_77" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5233, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_78" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5315, 62)
+texture = ExtResource("tierra_raices_gruta")
+
+[node name="tramo_79" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5312, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_80" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5342, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_81" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5362, 62)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tramo_82" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5353, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_83" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5362, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_84" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5375, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="tramo_85" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5361, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_86" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5394, 62)
+texture = ExtResource("tierra_fosil_gruta")
+
+[node name="tramo_87" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5385, 96)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_88" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5394, 130)
+texture = ExtResource("tierra_veta_gruta")
+
+[node name="tramo_89" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5407, 19)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 1.0
+scale = Vector2(2, 2)
+
+[node name="tramo_90" type="Sprite2D" parent="Plantas"]
+z_index = 3
+position = Vector2(5393, 150)
+texture = ExtResource("mata_gruta")
+
+[node name="tramo_91" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5480, 94)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+
+[node name="tramo_92" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5477, 128)
+texture = ExtResource("tierra_fosil_gruta")
+flip_h = true
+
+[node name="tramo_93" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5497, 60)
+texture = ExtResource("hongos")
+
+[node name="tramo_94" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5526, 128)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_95" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5519, 162)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_96" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5523, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="tramo_97" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5536, -146)
+texture = ExtResource("tierra_veta_gruta")
+flip_h = true
+
+[node name="tramo_98" type="Sprite2D" parent="Plantas"]
+z_index = -1
+position = Vector2(5553, 62)
+texture = ExtResource("mata_gruta")
+flip_h = true
+
+[node name="tramo_99" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5553, 59)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+
+[node name="tramo_100" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5571, -146)
+texture = ExtResource("tierra_raices_gruta")
+flip_h = true
+
+[node name="tramo_101" type="AnimatedSprite2D" parent="Plantas"]
+z_index = 1
+position = Vector2(5623, 51)
+sprite_frames = ExtResource("Flores")
+animation = &"flor_gruta"
+autoplay = "flor_gruta"
+speed_scale = 0.85
+scale = Vector2(2, 2)
+
+[node name="tramo_102" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5657, 94)
+texture = ExtResource("tierra_grietas_gruta")
+
+[node name="tramo_103" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5646, 162)
+texture = ExtResource("tierra_piedras_gruta")
+flip_h = true
+
+[node name="tramo_104" type="Sprite2D" parent="Tierra"]
+z_index = 0
+position = Vector2(5649, -146)
+texture = ExtResource("tierra_grietas_gruta")
+flip_h = true
+

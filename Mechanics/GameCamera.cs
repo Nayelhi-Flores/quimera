@@ -79,6 +79,9 @@ public partial class GameCamera : Camera2D
         }
     }
 
+    /// Cinemáticas: encuadrar otro nodo.
+    public void SetTarget(Node2D target) => _target = target;
+
     private void CheckTargetOutOfBounds()
     {
         float halfScreenHeight = GetViewportRect().Size.Y / (2.0f * Zoom.Y);
