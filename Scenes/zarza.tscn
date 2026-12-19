@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/zarza.gd" id="script"]
+
+[sub_resource type="RectangleShape2D" id="Muro"]
+size = Vector2(28, 400)
+
+[sub_resource type="RectangleShape2D" id="Golpe"]
+size = Vector2(44, 64)
+
+[sub_resource type="Gradient" id="Llama"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 1, 1, 0.45, 0.12, 0.9, 0.3, 0.1, 0.1, 0)
+
+[node name="Zarza" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -200)
+shape = SubResource("Muro")
+
+[node name="Ramas" type="Node2D" parent="."]
+
+[node name="Rama0" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(-8, 0, -10, -14, -8, -24, -18, -36, -20, -42, -20, -54)
+width = 3.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja0" type="Polygon2D" parent="Ramas"]
+position = Vector2(-17, -36)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama1" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(4, 0, -2, -14, -6, -28, -8, -38, -4, -50, -6, -58)
+width = 3.0
+default_color = Color(0.32, 0.21, 0.15, 1)
+
+[node name="Hoja1" type="Polygon2D" parent="Ramas"]
+position = Vector2(-5, -51)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama2" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(6, 0, 18, -8, 20, -18, 20, -30, 20, -34, 20, -42)
+width = 3.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja2" type="Polygon2D" parent="Ramas"]
+position = Vector2(19, -34)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama3" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(10, 0, 16, -12, 20, -24, 20, -36, 20, -44, 20, -58)
+width = 2.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja3" type="Polygon2D" parent="Ramas"]
+position = Vector2(19, -45)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama4" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(10, 0, 20, -2, 20, -4, 20, -6, 20, -10, 20, -12)
+width = 3.0
+default_color = Color(0.42, 0.29, 0.18, 1)
+
+[node name="Hoja4" type="Polygon2D" parent="Ramas"]
+position = Vector2(19, -4)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama5" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(-2, 0, -14, -10, -18, -18, -18, -28, -18, -40, -8, -54)
+width = 2.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja5" type="Polygon2D" parent="Ramas"]
+position = Vector2(-17, -19)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama6" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(-6, 0, -10, -8, -20, -16, -20, -22, -20, -24, -20, -26)
+width = 3.0
+default_color = Color(0.32, 0.21, 0.15, 1)
+
+[node name="Hoja6" type="Polygon2D" parent="Ramas"]
+position = Vector2(-19, -22)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama7" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(12, 0, 16, -14, 12, -28, 14, -40, 20, -54, 20, -58)
+width = 4.0
+default_color = Color(0.32, 0.21, 0.15, 1)
+
+[node name="Hoja7" type="Polygon2D" parent="Ramas"]
+position = Vector2(14, -40)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama8" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(2, 0, -10, -8, -20, -10, -20, -14, -20, -20, -20, -28)
+width = 3.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja8" type="Polygon2D" parent="Ramas"]
+position = Vector2(-19, -19)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama9" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(0, 0, 6, -8, 14, -18, 18, -32, 18, -42, 20, -56)
+width = 3.0
+default_color = Color(0.32, 0.21, 0.15, 1)
+
+[node name="Hoja9" type="Polygon2D" parent="Ramas"]
+position = Vector2(18, -31)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama10" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(-12, 0, 0, -4, 8, -14, 18, -22, 20, -34, 20, -40)
+width = 3.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja10" type="Polygon2D" parent="Ramas"]
+position = Vector2(17, -22)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama11" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(6, 0, 4, -16, -4, -28, -14, -34, -20, -38, -20, -40)
+width = 4.0
+default_color = Color(0.32, 0.21, 0.15, 1)
+
+[node name="Hoja11" type="Polygon2D" parent="Ramas"]
+position = Vector2(-3, -27)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Rama12" type="Line2D" parent="Ramas"]
+points = PackedVector2Array(10, 0, 12, -10, 18, -22, 20, -36, 20, -44, 20, -52)
+width = 3.0
+default_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="Hoja12" type="Polygon2D" parent="Ramas"]
+position = Vector2(18, -23)
+color = Color(0.66, 0.42, 0.18, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 4, 0, 0, 2)
+
+[node name="Fuego" type="CPUParticles2D" parent="."]
+position = Vector2(0, -14)
+emitting = false
+amount = 40
+lifetime = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(18, 12)
+direction = Vector2(0, -1)
+spread = 18.0
+gravity = Vector2(0, -60)
+initial_velocity_min = 25.0
+initial_velocity_max = 60.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Llama")
+
+[node name="Golpe" type="Area2D" parent="."]
+position = Vector2(0, -32)
+collision_layer = 16
+collision_mask = 32
+
+[node name="Forma" type="CollisionShape2D" parent="Golpe"]
+shape = SubResource("Golpe")

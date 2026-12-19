@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Animaciones/NightBorne.tres" id="frames"]
+[ext_resource type="Script" path="res://Scenes/enfrenadores.gd" id="script"]
+[ext_resource type="Script" path="res://Mechanics/Components/HitboxComponent.cs" id="hit"]
+
+[sub_resource type="RectangleShape2D" id="Forma"]
+size = Vector2(60, 60)
+
+[sub_resource type="Gradient" id="Luz"]
+colors = PackedColorArray(1, 0.65, 0.3, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="LuzTex"]
+gradient = SubResource("Luz")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Fuego"]
+colors = PackedColorArray(1, 0.85, 0.4, 1, 0.9, 0.2, 0.05, 0)
+
+[node name="Enfrenadores" type="Node2D"]
+z_index = 1
+script = ExtResource("script")
+
+[node name="Dano" type="Area2D" parent="."]
+position = Vector2(0, -30)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hit")
+Damage = 15
+
+[node name="Forma" type="CollisionShape2D" parent="Dano"]
+shape = SubResource("Forma")
+
+[node name="Cuadrilla" type="Node2D" parent="."]
+
+[node name="Enfrenador1" type="AnimatedSprite2D" parent="Cuadrilla"]
+modulate = Color(1.5, 1.1, 0.9, 1)
+position = Vector2(0, -41)
+scale = Vector2(1.7, 1.7)
+sprite_frames = ExtResource("frames")
+animation = &"run"
+autoplay = "run"
+speed_scale = 1.0
+
+[node name="Enfrenador2" type="AnimatedSprite2D" parent="Cuadrilla"]
+modulate = Color(1.5, 1.1, 0.9, 1)
+position = Vector2(-38, -41)
+scale = Vector2(1.7, 1.7)
+sprite_frames = ExtResource("frames")
+animation = &"run"
+autoplay = "run"
+speed_scale = 0.93
+
+[node name="Enfrenador3" type="AnimatedSprite2D" parent="Cuadrilla"]
+modulate = Color(1.5, 1.1, 0.9, 1)
+position = Vector2(-76, -41)
+scale = Vector2(1.7, 1.7)
+sprite_frames = ExtResource("frames")
+animation = &"run"
+autoplay = "run"
+speed_scale = 1.07
+
+[node name="Enfrenador4" type="AnimatedSprite2D" parent="Cuadrilla"]
+modulate = Color(1.5, 1.1, 0.9, 1)
+position = Vector2(-114, -41)
+scale = Vector2(1.7, 1.7)
+sprite_frames = ExtResource("frames")
+animation = &"run"
+autoplay = "run"
+speed_scale = 0.97
+
+[node name="Antorcha" type="PointLight2D" parent="."]
+texture = SubResource("LuzTex")
+
+[node name="Llama" type="CPUParticles2D" parent="Antorcha"]
+amount = 12
+lifetime = 0.5
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 10.0
+initial_velocity_max = 25.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Fuego")

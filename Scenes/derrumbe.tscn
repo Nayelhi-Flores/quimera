@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/derrumbe.gd" id="script"]
+[ext_resource type="Script" path="res://Mechanics/Components/HitboxComponent.cs" id="hit"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Europa/Props/Roca.png" id="roca"]
+
+[sub_resource type="CircleShape2D" id="Golpe"]
+radius = 13.0
+
+[sub_resource type="RectangleShape2D" id="Plataforma"]
+size = Vector2(32, 8)
+
+[sub_resource type="Gradient" id="Desvanecer"]
+colors = PackedColorArray(0.55, 0.55, 0.62, 0.8, 0.55, 0.55, 0.62, 0)
+
+[node name="Derrumbe" type="Node2D"]
+z_index = 1
+script = ExtResource("script")
+
+[node name="Polvo" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(14, 2)
+direction = Vector2(0, 1)
+spread = 12.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Desvanecer")
+
+[node name="Roca" type="Node2D" parent="."]
+position = Vector2(0, -6)
+
+[node name="Imagen" type="Sprite2D" parent="Roca"]
+texture = ExtResource("roca")
+
+[node name="Trozos" type="CPUParticles2D" parent="Roca"]
+emitting = false
+amount = 16
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 50.0
+initial_velocity_max = 140.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Desvanecer")
+
+[node name="Dano" type="Area2D" parent="Roca"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hit")
+Damage = 15
+
+[node name="Forma" type="CollisionShape2D" parent="Roca/Dano"]
+shape = SubResource("Golpe")
+
+[node name="Plataforma" type="StaticBody2D" parent="Roca"]
+position = Vector2(0, -10)
+
+[node name="Forma" type="CollisionShape2D" parent="Roca/Plataforma"]
+shape = SubResource("Plataforma")
+disabled = true
+one_way_collision = true

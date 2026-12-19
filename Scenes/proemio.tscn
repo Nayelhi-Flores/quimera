@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/proemio.gd" id="script"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/brasa.wav" id="brasa"]
+
+[sub_resource type="Gradient" id="EmberColor"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.8, 0.4, 0, 1, 0.65, 0.25, 1, 0.85, 0.25, 0.08, 0.8, 0.3, 0.05, 0.02, 0)
+
+[sub_resource type="Gradient" id="Mancha"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="ManchaTex"]
+gradient = SubResource("Mancha")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Proemio" type="Node2D"]
+process_mode = 3
+script = ExtResource("script")
+
+[node name="Fondo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Negro" type="ColorRect" parent="Fondo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(320, 370)
+amount = 110
+texture = SubResource("ManchaTex")
+lifetime = 5.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(340, 4)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+scale_amount_min = 0.5
+scale_amount_max = 1.4
+color_ramp = SubResource("EmberColor")
+
+[node name="Brasa" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("brasa")
+volume_db = -14.0
+
+[node name="Rotulo" type="CanvasLayer" parent="."]
+
+[node name="Titulo" type="Label" parent="Rotulo"]
+modulate = Color(1, 1, 1, 0)
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 64
+text = "Quimera"
+horizontal_alignment = 1
+vertical_alignment = 1

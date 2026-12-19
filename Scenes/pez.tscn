@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/pez.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Animaciones/Pez.tres" id="pez"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites/Animaciones/Salpicadura.tres" id="agua"]
+
+[node name="Pez" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Pez" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("pez")
+autoplay = "default"
+
+[node name="Salpicadura" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -5)
+sprite_frames = ExtResource("agua")
